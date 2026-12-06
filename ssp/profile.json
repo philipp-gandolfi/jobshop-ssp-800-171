@@ -1,0 +1,31 @@
+{
+  "profile": {
+    "uuid": "c4b9ccd9-072c-586b-a353-a73ff5c76d33",
+    "metadata": {
+      "title": "Resolution profile: all NIST SP 800-171 Rev. 3 requirements",
+      "last-modified": "2026-12-06T00:00:00+00:00",
+      "version": "0.1.0",
+      "oscal-version": "1.2.1",
+      "roles": [
+        {
+          "id": "shop-manager",
+          "title": "Shop manager"
+        },
+        {
+          "id": "it-contractor",
+          "title": "IT contractor"
+        },
+        {
+          "id": "staff",
+          "title": "Office staff and machinists"
+        }
+      ]
+    },
+    "imports": [
+      {
+        "href": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-171/rev3/json/NIST_SP800-171_rev3_catalog.json",
+        "include-all": {}
+      }
+    ]
+  }
+}

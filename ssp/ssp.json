@@ -1,0 +1,1453 @@
+{
+  "system-security-plan": {
+    "uuid": "b0b9efde-31ea-519e-a5b5-4629023c9aa3",
+    "metadata": {
+      "title": "MODEL Machine Shop: System Security Plan, NIST SP 800-171 Rev. 3",
+      "last-modified": "2026-12-06T00:00:00+00:00",
+      "version": "0.1.0",
+      "oscal-version": "1.2.1",
+      "roles": [
+        {
+          "id": "shop-manager",
+          "title": "Shop manager"
+        },
+        {
+          "id": "it-contractor",
+          "title": "IT contractor"
+        },
+        {
+          "id": "staff",
+          "title": "Office staff and machinists"
+        }
+      ]
+    },
+    "import-profile": {
+      "href": "profile.json"
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "identifier-type": "https://ietf.org/rfc/rfc4122",
+          "id": "017eacd7-745e-5cf5-b87e-0f1a6509281d"
+        }
+      ],
+      "system-name": "MODEL Machine Shop information system",
+      "description": "Invented example: a 20-person contract machine shop that receives customer drawings marked CUI from a prime contractor, programs CNC machines and ships parts. Office endpoints, a cloud email and file service, a firewall and a separate shop-floor network.",
+      "security-sensitivity-level": "moderate",
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": "d76262aa-b8be-5b39-8b95-3239f1a860b7",
+            "title": "Controlled technical information in customer drawings",
+            "description": "Drawings and specifications received for a job."
+          }
+        ]
+      },
+      "status": {
+        "state": "operational"
+      },
+      "authorization-boundary": {
+        "description": "Office endpoints, the cloud email and file service tenant, the firewall, the shop-floor network with its machine controllers, and the office where printed drawings are stored."
+      }
+    },
+    "system-implementation": {
+      "users": [
+        {
+          "uuid": "21614c29-66df-5ffe-b99f-b380c2ce5f90",
+          "title": "Shop manager",
+          "role-ids": [
+            "shop-manager"
+          ]
+        },
+        {
+          "uuid": "a6a0da90-4580-5f13-b4ec-0b2ef278035c",
+          "title": "IT contractor",
+          "role-ids": [
+            "it-contractor"
+          ]
+        },
+        {
+          "uuid": "816d4c56-4b17-5f99-b9cf-f9efb2b8bc4c",
+          "title": "Office staff and machinists",
+          "role-ids": [
+            "staff"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+          "type": "this-system",
+          "title": "MODEL Machine Shop information system",
+          "description": "The whole system inside the authorization boundary.",
+          "status": {
+            "state": "operational"
+          }
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "How each NIST SP 800-171 Rev. 3 requirement is met. Requirements without a statement are recorded as planned.",
+      "implemented-requirements": [
+        {
+          "uuid": "6916ee79-d75f-5711-99a4-79e243e426dd",
+          "control-id": "SP_800_171_03.01.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "8378daf3-2951-501b-8bc7-48abd7f66333",
+              "description": "The office manager requests every account through the shared ticket list. The IT contractor creates it in the cloud directory and disables it after the inactivity period set in the shop's access policy, and on the last working day of a leaver.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "c17e8f7f-c8e8-5ccc-b775-ce316ecbc75d",
+          "control-id": "SP_800_171_03.01.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "c46336bb-8cdd-5ebc-831f-1f508f036cf1",
+              "description": "Customer drawings marked CUI live in one restricted folder of the cloud file service. Access is granted per job through group membership and removed when the job closes.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "1d3b7633-c85a-5bf3-b3b2-2d687b084ef5",
+          "control-id": "SP_800_171_03.01.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "943952a9-f561-532d-972d-213b038ca3ec",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "80823f6a-cc9b-5469-87b2-4d48fa567f49",
+          "control-id": "SP_800_171_03.01.04",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "1d869327-e175-557b-8754-d6416346929b",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "e7bae2cd-a2d9-5bcd-8426-51ccb58932cb",
+          "control-id": "SP_800_171_03.01.05",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "4ffb4483-826c-55de-aa42-e743f32d68e8",
+              "description": "Machinists and office staff use standard accounts; the two administrator accounts are held by the IT contractor. A periodic review of folder permissions is not yet scheduled.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "85d07fe7-90de-58f6-9eed-a6004535d925",
+          "control-id": "SP_800_171_03.01.06",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "3e76ee07-6b5f-5888-90d3-4478c43bcf9a",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "aa5f4373-617b-5a70-8fb4-a6a5ec190468",
+          "control-id": "SP_800_171_03.01.07",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "18ecf363-a886-58a7-998a-979d3c821d08",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "131e3904-2525-5036-8c86-2bd43619d56d",
+          "control-id": "SP_800_171_03.01.08",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "ebeb413b-8ac3-50b4-a9f9-794427f4cf6f",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "4a559246-72a1-5eb6-acd8-19be53e5fbb5",
+          "control-id": "SP_800_171_03.01.09",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "ec3afaf0-7c46-5240-bd0f-8a55a55efb3a",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "91643fb0-41c1-54b7-bd9c-18aaad23d7d2",
+          "control-id": "SP_800_171_03.01.10",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "cc44932e-68c4-5dbf-abd0-41150a1ec345",
+              "description": "Office endpoints lock after the inactivity period set by policy. Shop-floor terminals at the machines do not yet lock automatically.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "a4eb1f07-9de5-5e69-81b5-7c724571a8fb",
+          "control-id": "SP_800_171_03.01.11",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "66d88006-a23c-51bf-a68c-ff1f47e43c41",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "00e09b21-64c6-5bda-98b9-86545401c317",
+          "control-id": "SP_800_171_03.01.12",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "d422d8b7-1de2-553f-b890-8f0b7c490bf7",
+              "description": "Remote access is possible only to the cloud service, with multi-factor authentication. There is no remote connection into the shop-floor network.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "2c4d766d-b3ce-52b2-9331-26dcd1276adb",
+          "control-id": "SP_800_171_03.01.16",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "ba2e9e5a-c62b-5d4c-a09c-569948fce5f6",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "4d54f728-ee96-5108-83fb-d010cdc68ef1",
+          "control-id": "SP_800_171_03.01.18",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "5c36daeb-b87c-508e-90bb-596c338e6dad",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "522cac7a-f979-5a49-9bcb-94f2f6b90166",
+          "control-id": "SP_800_171_03.01.20",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "939ac8cb-b6ac-5870-b9b2-b58a0e65fec0",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "bba5a8db-85d7-5163-9a6e-67f52dad557a",
+          "control-id": "SP_800_171_03.01.22",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "7f3c19d1-7327-54d2-8784-5c94ba4fe1f7",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "d8886cf4-8842-51fb-a8b6-2756618ee8d1",
+          "control-id": "SP_800_171_03.02.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "c5c9d541-ad59-5c08-98d1-26f5b0e772e7",
+              "description": "All employees complete security awareness training when hired and every year; completion is tracked in the training sheet kept by the office manager.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "efdd71e3-4e7a-5383-96b8-abe71d5b3855",
+          "control-id": "SP_800_171_03.02.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "a7bdf8be-d112-5fef-b4b4-fd493743bac3",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "f36a723e-566b-5c07-91ba-abcfdd6f5fe1",
+          "control-id": "SP_800_171_03.03.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "151ba4f1-f278-5d7e-8f6c-2b448e27f288",
+              "description": "The cloud service's audit log is enabled for sign-ins and file access. The shop-floor network and machine controllers are not yet logged.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "fa2d0832-30e0-5efa-bb8f-af85d8a86f39",
+          "control-id": "SP_800_171_03.03.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "2ce6370d-6227-5ab5-b11a-5dd5b9544a1c",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "d447d848-8cfc-5c7c-abcd-edcd9f64b71d",
+          "control-id": "SP_800_171_03.03.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "df516794-c5c3-5b35-810c-e6932f79aff0",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "7bb0c05a-d61b-51bc-867c-6a867804d018",
+          "control-id": "SP_800_171_03.03.04",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "671910dc-45b5-50ff-9826-7582b933c4ff",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "b5dae0ed-1ac3-557e-b44c-ca3da9e44e0c",
+          "control-id": "SP_800_171_03.03.05",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "af4746c2-1e31-5acb-8439-a6622f1e3f59",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "6d349586-8268-5aeb-bbae-35c436b01101",
+          "control-id": "SP_800_171_03.03.06",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "e135adf0-2a32-5841-8c37-878eff5dda75",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "ff2e68db-ea00-5164-8b11-fbf77c7b5a25",
+          "control-id": "SP_800_171_03.03.07",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "96e2d195-71d6-5ab9-9a2c-c7cdfc8dcda4",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "d9fc231f-ad06-59f3-a38e-8465b8b05795",
+          "control-id": "SP_800_171_03.03.08",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "3e27fde0-b381-5f1d-83e0-e7359e5aa83a",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "0a14c38c-66e1-5688-9d91-6858cc0118c8",
+          "control-id": "SP_800_171_03.04.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "4abec912-62aa-5f91-ac22-c740655f0d98",
+              "description": "Office endpoints follow one documented build. Machine controllers are documented in the machine list only, without a baseline configuration.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "2959e369-22bc-5fa3-8990-0f474b775d0f",
+          "control-id": "SP_800_171_03.04.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "9a10ffd8-4eb0-5890-a7cb-6cb96462aa4b",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "ae7aef10-8d4c-55ea-805c-881469bb3ce7",
+          "control-id": "SP_800_171_03.04.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "255bccf2-bf37-50f4-8b8f-d24ae0e7965c",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "96ac9c9d-d585-58f5-a5aa-852aa4eed46f",
+          "control-id": "SP_800_171_03.04.04",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "35a1aca5-847f-5cf9-b554-d0455f86c60d",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "c0a02a33-4fc3-5c28-a21d-61a80d8a19c5",
+          "control-id": "SP_800_171_03.04.05",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "4c6d5fab-1c2a-5084-a6ec-e178f83a3dbf",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "0347761e-303e-5aa1-b6d6-23da63c33b6f",
+          "control-id": "SP_800_171_03.04.06",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "6d16dd96-d4b8-5836-876c-8a8015dfbfac",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "8b96e3f8-99cd-59f1-8d0e-83aeca4ba764",
+          "control-id": "SP_800_171_03.04.08",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "5cca857f-0c79-50ec-bd39-4bdc9712ded5",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "241f4973-bb00-5de5-83af-e380ad117d3c",
+          "control-id": "SP_800_171_03.04.10",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "f91fe087-77c4-5c7a-871f-866cc4f0eebc",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "043d7679-f148-56f0-b951-20be7c4e86f7",
+          "control-id": "SP_800_171_03.04.11",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "10e7290b-5ec5-55af-9c44-3ed360dcbfe3",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "f8ea3dbf-38a6-5a58-bfd1-365ce6501d96",
+          "control-id": "SP_800_171_03.04.12",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "513f54d3-212d-56f7-b8b2-8430d47e89af",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "049004e1-349a-5c2f-8c58-1fae8b12766a",
+          "control-id": "SP_800_171_03.05.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "088581a2-2415-5b44-b8ad-1a9dd3d0679c",
+              "description": "Every person has a unique account on office systems. Two machine controllers still use a shared operator login; this exception is in the plan of action.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "32cbcc4d-cb2e-5a11-be65-546139ba5706",
+          "control-id": "SP_800_171_03.05.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "1e2fe8b2-c729-507a-a920-0037474239ca",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "c656fbbd-b782-55ec-ba49-88376c7b53bd",
+          "control-id": "SP_800_171_03.05.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "bbd3dd8c-a475-5393-ab22-7250bbd6511a",
+              "description": "Multi-factor authentication is required for every cloud account, administrators included.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "4ac35790-c6a8-53a1-8a0d-c24c5246ab22",
+          "control-id": "SP_800_171_03.05.04",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "7907c0e2-d947-5fab-a4c0-eb1639fa7458",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "3a177047-61aa-5b5f-a1e2-b3cb4903dec6",
+          "control-id": "SP_800_171_03.05.05",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "24c6ca60-5f49-50a6-aa0d-35f12b4e9f26",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "a6eeb467-2459-536f-9506-aae33b2a641c",
+          "control-id": "SP_800_171_03.05.07",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "8e3ba3a9-5619-5e20-adbc-01c3c57b5c26",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "7537d380-7cd7-54ad-91e7-7d63ac8d0d81",
+          "control-id": "SP_800_171_03.05.11",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "dbdeebab-e025-536e-bd07-d252a7b2ea3a",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "ca11e879-2d2a-520d-b78b-190fae4a56b9",
+          "control-id": "SP_800_171_03.05.12",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "da640249-0626-5ed5-9169-1fc57d5a4d20",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "c2e692ac-77c4-56b3-8937-a7d91fd3f056",
+          "control-id": "SP_800_171_03.06.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "8bbb7cff-5593-59ab-b316-2de901355e38",
+              "description": "A one-page incident plan names the IT contractor and the prime contractor's security contact. It has not yet been tested in an exercise.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "274360ee-3e0b-572f-860e-8d338575a40b",
+          "control-id": "SP_800_171_03.06.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "ebf5ff68-b8cf-5485-a6d0-25473abd6eb8",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "9365ee81-2af5-54e9-8b60-94f079f46773",
+          "control-id": "SP_800_171_03.06.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "14aaed3d-e11b-55e0-a71a-b525570d8140",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "0dd16160-eb53-5c19-91c3-be7184da0239",
+          "control-id": "SP_800_171_03.06.04",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "ce8911fb-b7cf-51e9-8e9b-531483928b13",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "96ceb037-041b-5b5a-9ba9-5b93768e1fd0",
+          "control-id": "SP_800_171_03.06.05",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "19bf3f0e-8257-5b2c-94cf-3f26eb319085",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "b1c1070c-b537-5bb7-aa3e-5f26cb713049",
+          "control-id": "SP_800_171_03.07.04",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "382f0bcd-e9f0-52a6-ac38-f79eeb599cfe",
+              "description": "Diagnostic tools brought by machine vendors are checked by the IT contractor before they connect to a controller.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "b3423481-601f-54ea-9ed2-3d3191d4dbd0",
+          "control-id": "SP_800_171_03.07.05",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "2f9d5fbb-f0a9-5679-b10d-a0be88487e60",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "b2cedd08-9a8f-5de9-9871-3d83b7e76c50",
+          "control-id": "SP_800_171_03.07.06",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "4a8966ae-e12f-57d2-9d28-37ae04e2a121",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "91ebec09-7260-5581-bf39-1f49446c1de3",
+          "control-id": "SP_800_171_03.08.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "2683dc9e-708a-54fd-bd36-2c2281f05d69",
+              "description": "Printed CUI drawings are kept in a locked cabinet in the office when not at a machine.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "e364aa70-4c75-5fa3-9391-19ceee8d9e09",
+          "control-id": "SP_800_171_03.08.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "785dbc66-dfc7-5e6a-a6cf-18cacf8a3afe",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "8f4f2d63-2c4a-5b02-af3b-8002c1cf220c",
+          "control-id": "SP_800_171_03.08.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "6791fab6-e6da-5f59-8048-95aaffc1a37a",
+              "description": "Retired drives are destroyed by a certified vendor; the certificates are kept with the asset list.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "dac075da-e2bb-545d-ac66-ca8222f2867e",
+          "control-id": "SP_800_171_03.08.04",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "40184ad4-f182-5837-a9da-84993b7497ac",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "edf1d337-54b3-55f9-8c14-83b613ddaa96",
+          "control-id": "SP_800_171_03.08.05",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "8a28d624-906f-56ed-ade0-25b236f199aa",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "bfd603ce-10da-5e73-9896-6a5bbbd8b1dc",
+          "control-id": "SP_800_171_03.08.07",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "f5b8da40-c00d-5880-b14b-a3c200e8986a",
+              "description": "USB storage is blocked on office endpoints. Machine controllers still accept programs from shop-owned USB drives, which are kept in the office.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "06666a95-faa0-59b0-961e-72b8ac8f63d4",
+          "control-id": "SP_800_171_03.08.09",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "ffb6f47a-197c-526b-969a-b70597a594e5",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "1a4e3c6a-6f2e-5621-a3ef-0cf52ac0ed9b",
+          "control-id": "SP_800_171_03.09.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "2262924d-9217-5159-a5fb-586783d1f4bd",
+              "description": "People who handle CUI are screened before access, as required by the prime contractor's flow-down terms.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "0043a01b-a1e2-5e85-bef0-aba714164f12",
+          "control-id": "SP_800_171_03.09.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "222cb72b-8ab3-5c3d-8d5a-b3071a6bf8c8",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "70d71c49-8ff8-54d0-a204-a3dcff497d2c",
+          "control-id": "SP_800_171_03.10.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "d5a8b481-2218-5430-9b1a-596fcf4d1978",
+              "description": "Badge access protects the office, where CUI is stored; the office manager keeps the list of authorized badges.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "bdd7697b-331e-5894-8244-445584aaba00",
+          "control-id": "SP_800_171_03.10.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "960d0dfb-c8ff-57a7-a00c-292a5ded19e9",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "5cded912-f4d0-5e5a-b923-9e4e8272362f",
+          "control-id": "SP_800_171_03.10.06",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "d4d4c61e-6fc0-526a-9625-2c1d07efe3c6",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "10f8afdc-5445-5196-ab1d-a93982475d40",
+          "control-id": "SP_800_171_03.10.07",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "8077069a-9047-5612-93a0-84d670dd9326",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "6bcea0b9-0a28-513d-9fbb-b3e32b9cd9c1",
+          "control-id": "SP_800_171_03.10.08",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "1d82da1d-87ab-547d-b7f9-9be00c244b55",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "5efe84c2-6bd3-5bb6-ae44-146775639ce6",
+          "control-id": "SP_800_171_03.11.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "3591fced-c207-54fa-bbde-293af951452b",
+              "description": "A first risk assessment was carried out with the IT contractor. It is to be repeated every year and after major changes; the next date is not yet set.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "36f4c3e7-83b4-5169-bcc2-a933032513ab",
+          "control-id": "SP_800_171_03.11.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "c8bc54ce-cdb4-5f03-a16e-8fd7d1d6dae4",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "99f53b49-daff-599c-ac55-a56f170ad9a7",
+          "control-id": "SP_800_171_03.11.04",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "746e052d-f8f6-5fda-8b5b-8f7e722a0213",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "1dedc395-73de-589a-aaee-a4632c9df34c",
+          "control-id": "SP_800_171_03.12.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "4517b0d6-2a2f-535e-b238-c14dab7f0aa7",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "2c87a9af-237e-5b00-876c-123ecace56a1",
+          "control-id": "SP_800_171_03.12.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "9600b767-3a34-567c-8d50-6974b6a52698",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "c7dbe037-00f1-581b-b8fe-168b2508b22f",
+          "control-id": "SP_800_171_03.12.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "2f2b52cb-b501-541c-bf5c-14babd6cafa7",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "a46bea2b-9ed7-5917-899f-d9ba2c09b77c",
+          "control-id": "SP_800_171_03.12.05",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "64aa5563-0437-5447-b8a7-c5ae7b56db22",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "2430e23f-7963-50f2-bd07-fab7c755a8f0",
+          "control-id": "SP_800_171_03.13.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "63f1c91f-7f39-5812-8c91-fbf09d17ff93",
+              "description": "A firewall separates the office network, the shop-floor network and guest Wi-Fi. The shop-floor network has no direct internet access.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "96d076d8-3fc0-5fc0-8822-4912deb5adb4",
+          "control-id": "SP_800_171_03.13.04",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "dbe136e0-75c2-5610-98cb-7f512b58b240",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "cd078081-5805-564a-9139-a22d527ab7aa",
+          "control-id": "SP_800_171_03.13.06",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "19d49073-5388-5d6e-933c-668c0f582649",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "add5b32e-b8fe-5dc7-840e-8bc84cc4c6ab",
+          "control-id": "SP_800_171_03.13.08",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "3ecb5e27-fe7c-58bc-8322-c7c7215623ec",
+              "description": "CUI is encrypted in transit by the cloud service and at rest on office endpoints by full-disk encryption.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "8736c230-1491-5cb1-8a91-74a3ef4fd26d",
+          "control-id": "SP_800_171_03.13.09",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "02f980f4-b925-5f76-960a-e7e4cb298909",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "d012763f-30fe-50df-9f88-fd930385d9c8",
+          "control-id": "SP_800_171_03.13.10",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "98f1c94f-8133-54de-865f-172f59c3ee67",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "b3bdbd8d-dc0a-56f2-8317-3be56fd5601b",
+          "control-id": "SP_800_171_03.13.11",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "ec4fc293-e001-5733-a318-d1a330af7e6a",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "437a07e3-bede-5b47-958a-32e9b3739da2",
+          "control-id": "SP_800_171_03.13.12",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "0e6b269d-ab88-5117-bcb6-c0fad767cee2",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "c00a6de8-966a-5152-8862-ca7c5977e659",
+          "control-id": "SP_800_171_03.13.13",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "3c9ade53-6821-5dbc-8419-19fa00eb37dd",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "bb8ec982-14c2-5412-9c55-af5022fa899c",
+          "control-id": "SP_800_171_03.13.15",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "57d29ea4-d80c-572f-a99a-e1ef49404c59",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "c986a227-6a34-5094-adc9-86c8e047e1e7",
+          "control-id": "SP_800_171_03.14.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "698a63d9-27d5-5040-93f5-a04c6ecd5a0d",
+              "description": "Office endpoints receive security updates every month. Machine controllers are updated only when the machine vendor releases an update.",
+              "implementation-status": {
+                "state": "partial"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "dce1401c-e760-5cd2-88dd-8bff0376b6e1",
+          "control-id": "SP_800_171_03.14.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "e9a2698e-31da-5e35-a284-d5fe538e8055",
+              "description": "Malicious code protection runs on every office endpoint and is managed centrally.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "6d033181-58a8-5547-8d21-7e5331961766",
+          "control-id": "SP_800_171_03.14.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "ad89b757-3f36-535c-8318-2bd547455aec",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "598a3000-decd-512d-9820-a06def4249f4",
+          "control-id": "SP_800_171_03.14.06",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "52f6eab7-38a2-502f-8a1e-27ffd6e8bdc4",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "55d20e64-e9ff-58e2-9747-24ae4b288473",
+          "control-id": "SP_800_171_03.14.08",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "bd0dc7f2-876c-5961-b04c-0672abacf636",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "a6fbbcdf-102c-53cf-8581-8dacf6d3acb4",
+          "control-id": "SP_800_171_03.15.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "77066071-5add-533d-a548-25de4d04e4f8",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "0a1a0a3b-dfa1-5105-9919-88ed50417044",
+          "control-id": "SP_800_171_03.15.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "0d53cc0b-6b7b-5de5-a588-7a1dfa692e36",
+              "description": "This document is the system security plan. The shop manager reviews it every year and after changes to the system.",
+              "implementation-status": {
+                "state": "implemented"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "8f9d6269-082b-5147-a416-6e1ddff73515",
+          "control-id": "SP_800_171_03.15.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "988a2fe7-630d-5d70-9066-2e92a4174997",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "4bcacbfe-e2e4-58d0-aa1f-5fd472c5361c",
+          "control-id": "SP_800_171_03.16.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "cf5ac19e-9042-59b0-b2a7-136e2763806c",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "763050e6-787c-502f-8012-927c83920ca5",
+          "control-id": "SP_800_171_03.16.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "0cd40f15-7f82-57c7-ad5e-4c7e13711d6f",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "06da7f59-f895-5cb3-b175-7fbea2107951",
+          "control-id": "SP_800_171_03.16.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "ee697fbe-58b4-56f9-8a1d-a2043ec401e8",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "4cb05233-5c53-54fb-b763-f6f2adeb2a78",
+          "control-id": "SP_800_171_03.17.01",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "27a2f8a8-794f-5de1-b30e-d62b6706c8b8",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "4cdd9a09-f627-5201-9c73-4af3f84036c6",
+          "control-id": "SP_800_171_03.17.02",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "5f4fbfc5-5646-51b0-8906-40a988f2aa3a",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        },
+        {
+          "uuid": "e773de90-cf68-5ddc-abb8-ab63de56c904",
+          "control-id": "SP_800_171_03.17.03",
+          "by-components": [
+            {
+              "component-uuid": "42385aee-3931-5cdc-97f6-f63bbc59e591",
+              "uuid": "d1cb7e14-5322-517b-9ecb-7d654d2fc12d",
+              "description": "Not yet implemented. The requirement is in the plan of action; the shop manager assigns the owner and the date.",
+              "implementation-status": {
+                "state": "planned"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
