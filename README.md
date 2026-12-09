@@ -71,6 +71,8 @@ mypy
 pytest -q
 ```
 
+The same checks and the demo command run on Python 3.11 to 3.13 in GitHub Actions ([`tests.yml`](.github/workflows/tests.yml)) and in GitLab CI ([`.gitlab-ci.yml`](.gitlab-ci.yml)), so a copy of this repository on GitLab tests itself the same way.
+
 ## Status: alpha
 
 Passing trestle's validation means the documents are well-formed OSCAL, not that a shop is compliant or would pass an assessment. The statements describe an invented shop. The catalog is bundled as published in usnistgov/oscal-content on 6 December 2026; check for newer releases.
